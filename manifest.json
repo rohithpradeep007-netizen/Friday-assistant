@@ -1,0 +1,13 @@
+
+{
+  "name": "FRIDAY Assistant",
+  "short_name": "FRIDAY",
+  "description": "Personal privacy-first AI assistant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": []
+}
