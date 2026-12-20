@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>FRIDAY Assistant</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050914;
+  color: #e7faff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+main {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+h1 {
+  letter-spacing: 8px;
+  color: #62eaff;
+}
+
+.orb {
+  width: 145px;
+  height: 145px;
+  margin: 35px auto;
+  border: 2px solid #62eaff;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #087fbb;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  color: #62eaff;
+}
+
+.status {
+  color: #8baebc;
+  min-height: 24px;
+  margin: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin: 8px 0;
+  border: 1px solid #35c8ed;
+  border-radius: 12px;
+  background: #0b2032;
+  color: white;
+  font-size: 16px;
+}
+
+button:active {
+  background: #124563;
+}
+
+footer {
+  margin-top: 25px;
+  color: #607987;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>FRIDAY</h1>
+  <p>PERSONAL AI ASSISTANT</p>
+
+  <div class="orb">F</div>
+
+  <div class="status" id="status">
+    Systems ready. Awaiting your command.
+  </div>
+
+  <button onclick="listen()">🎙 Speak to FRIDAY</button>
+  <button onclick="openChatGPT()">Open ChatGPT</button>
+  <button onclick="openVoice()">ChatGPT Voice Mode</button>
+
+  <footer>
+    Microphone activates only when you press the button.
+    No background listening.
+  </footer>
+</main>
+
+<script>
+const statusText = document.getElementById("status");
+
+function speak(message) {
+  statusText.textContent = message;
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(message);
+    voice.rate = 1;
+    speechSynthesis.speak(voice);
+  }
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    speak("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+
+  statusText.textContent = "Listening...";
+
+  recognition.onresult = function(event) {
+    const command =
+      event.results[0][0].transcript.toLowerCase();
+
+    statusText.textContent = "You said: " + command;
+
+    if (command.includes("hello") || command.includes("hi")) {
+      speak("Hello. FRIDAY systems are ready.");
+    } else if (command.includes("time")) {
+      speak("The time is " +
+        new Date().toLocaleTimeString());
+    } else if (command.includes("date")) {
+      speak("Today is " +
+        new Date().toLocaleDateString());
+    } else if (command.includes("open chatgpt")) {
+      speak("Opening ChatGPT.");
+      openChatGPT();
+    } else {
+      speak("I heard you. Please use ChatGPT for advanced assistance.");
+    }
+  };
+
+  recognition.onerror = function() {
+    statusText.textContent =
+      "Microphone unavailable. Check browser permission.";
+  };
+
+  recognition.start();
+}
+
+function openChatGPT() {
+  window.open("https://chatgpt.com/", "_blank");
+}
+
+function openVoice() {
+  window.open("https://chatgpt.com/", "_blank");
+}
+</script>
+</body>
+</html>
