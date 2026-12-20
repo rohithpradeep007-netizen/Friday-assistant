@@ -3,173 +3,205 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050914">
-<title>FRIDAY Assistant</title>
+<title>FRIDAY 2.0</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #050914;
-  color: #e7faff;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030914;color:#bcefff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ padding:20px;
+ background-image:
+ radial-gradient(ellipse at top,#103454 0%,#030914 65%);
 }
-
-main {
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
+header{text-align:center;letter-spacing:6px}
+h1{color:#65eaff;text-shadow:0 0 18px #00bfff}
+.small{color:#658fa5;font-size:11px;letter-spacing:3px}
+.clock{text-align:center;font-size:25px;margin:25px 0 5px}
+.date{text-align:center;color:#7095a8;font-size:13px}
+.reactor{
+ width:180px;height:180px;border-radius:50%;
+ border:3px solid #40dfff;margin:30px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 15px #00bfff,0 0 45px #0077bb,
+ inset 0 0 30px #0077bb;
+ animation:pulse 3s infinite;
 }
-
-h1 {
-  letter-spacing: 8px;
-  color: #62eaff;
+.reactor span{font-size:65px;color:#8af4ff}
+@keyframes pulse{
+ 50%{box-shadow:0 0 30px #00bfff,0 0 70px #0077bb,
+ inset 0 0 45px #0077bb}
 }
-
-.orb {
-  width: 145px;
-  height: 145px;
-  margin: 35px auto;
-  border: 2px solid #62eaff;
-  border-radius: 50%;
-  box-shadow: 0 0 30px #087fbb;
-  display: grid;
-  place-items: center;
-  font-size: 48px;
-  color: #62eaff;
+.status{text-align:center;color:#75dff5;margin:15px 0}
+.panel{
+ border:1px solid #17648a;border-radius:14px;
+ padding:16px;margin:14px 0;
+ background:#071b2b;
+ box-shadow:0 0 12px #073d59;
 }
-
-.status {
-  color: #8baebc;
-  min-height: 24px;
-  margin: 20px;
+.panel h3{margin-top:0;color:#55dfff}
+button{
+ width:100%;padding:15px;margin:7px 0;
+ border:1px solid #36c9ed;border-radius:10px;
+ background:#0b2a40;color:#d8f8ff;font-size:15px;
 }
-
-button {
-  width: 100%;
-  padding: 16px;
-  margin: 8px 0;
-  border: 1px solid #35c8ed;
-  border-radius: 12px;
-  background: #0b2032;
-  color: white;
-  font-size: 16px;
-}
-
-button:active {
-  background: #124563;
-}
-
-footer {
-  margin-top: 25px;
-  color: #607987;
-  font-size: 12px;
-}
+button:active{background:#145577}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{margin:0}
+footer{text-align:center;color:#50758b;font-size:11px;margin:25px 0}
 </style>
 </head>
 
 <body>
-<main>
-  <h1>FRIDAY</h1>
-  <p>PERSONAL AI ASSISTANT</p>
+<header>
+ <div class="small">PERSONAL ARTIFICIAL INTELLIGENCE</div>
+ <h1>F.R.I.D.A.Y.</h1>
+ <div class="small">SYSTEM VERSION 2.0</div>
+</header>
 
-  <div class="orb">F</div>
+<div class="clock" id="clock">--:--:--</div>
+<div class="date" id="date"></div>
 
-  <div class="status" id="status">
-    Systems ready. Awaiting your command.
-  </div>
+<div class="reactor"><span>F</span></div>
 
-  <button onclick="listen()">🎙 Speak to FRIDAY</button>
-  <button onclick="openChatGPT()">Open ChatGPT</button>
-  <button onclick="openVoice()">ChatGPT Voice Mode</button>
+<div class="status" id="status">
+ SYSTEM ONLINE · AWAITING COMMAND
+</div>
 
-  <footer>
-    Microphone activates only when you press the button.
-    No background listening.
-  </footer>
-</main>
+<section class="panel">
+ <h3>VOICE INTERFACE</h3>
+ <button onclick="listen()">🎙 ACTIVATE VOICE</button>
+ <button onclick="stopVoice()">■ STOP SPEECH</button>
+</section>
+
+<section class="panel">
+ <h3>AI CONNECTION</h3>
+ <button onclick="openChat()">OPEN CHATGPT</button>
+ <button onclick="openVoice()">CHATGPT VOICE MODE</button>
+</section>
+
+<section class="panel">
+ <h3>QUICK ACCESS</h3>
+ <div class="grid">
+  <button onclick="showTime()">CLOCK</button>
+  <button onclick="showDate()">DATE</button>
+  <button onclick="battery()">BATTERY</button>
+  <button onclick="showStatus()">SYSTEM STATUS</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h3>DEVICE CONNECTIONS</h3>
+ <p>Smartwatch: Not connected</p>
+ <p>Smart glasses: Not configured</p>
+ <p>Earbuds: Bluetooth integration pending</p>
+ <p class="small">Connection status will be updated after integration.</p>
+</section>
+
+<footer>
+ FRIDAY 2.0 · PRIVATE LOCAL INTERFACE<br>
+ MICROPHONE ACTIVATES ONLY WHEN REQUESTED
+</footer>
 
 <script>
-const statusText = document.getElementById("status");
+const statusBox=document.getElementById("status");
 
-function speak(message) {
-  statusText.textContent = message;
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(message);
-    voice.rate = 1;
-    speechSynthesis.speak(voice);
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("en-IN");
+ document.getElementById("date").textContent=
+ now.toLocaleDateString("en-IN",{
+ weekday:"long",day:"numeric",month:"long",year:"numeric"
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function say(message){
+ statusBox.textContent=message;
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.rate=1;
+  speechSynthesis.speak(utterance);
+ }
+}
+
+function listen(){
+ const Recognition=window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!Recognition){
+  say("Voice recognition is not supported in this browser.");
+  return;
+ }
+
+ const recognition=new Recognition();
+ recognition.lang="en-IN";
+ recognition.continuous=false;
+ statusBox.textContent="LISTENING...";
+
+ recognition.onresult=function(event){
+  const command=event.results[0][0].transcript.toLowerCase();
+  statusBox.textContent="COMMAND: "+command;
+
+  if(command.includes("hello")||command.includes("hi")){
+   say("Hello. FRIDAY systems are ready.");
+  }else if(command.includes("time")){
+   showTime();
+  }else if(command.includes("date")){
+   showDate();
+  }else if(command.includes("battery")){
+   battery();
+  }else if(command.includes("open chatgpt")){
+   openChat();
+  }else{
+   say("Command received. Please use ChatGPT for advanced assistance.");
   }
+ };
+
+ recognition.onerror=function(){
+  statusBox.textContent="VOICE ERROR · CHECK MICROPHONE PERMISSION";
+ };
+ recognition.start();
 }
 
-function listen() {
-  const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!Recognition) {
-    speak("Voice recognition is not supported in this browser.");
-    return;
-  }
-
-  const recognition = new Recognition();
-  recognition.lang = "en-IN";
-  recognition.continuous = false;
-
-  statusText.textContent = "Listening...";
-
-  recognition.onresult = function(event) {
-    const command =
-      event.results[0][0].transcript.toLowerCase();
-
-    statusText.textContent = "You said: " + command;
-
-    if (command.includes("hello") || command.includes("hi")) {
-      speak("Hello. FRIDAY systems are ready.");
-    } else if (command.includes("time")) {
-      speak("The time is " +
-        new Date().toLocaleTimeString());
-    } else if (command.includes("date")) {
-      speak("Today is " +
-        new Date().toLocaleDateString());
-    } else if (command.includes("open chatgpt")) {
-      speak("Opening ChatGPT.");
-      openChatGPT();
-    } else {
-      speak("I heard you. Please use ChatGPT for advanced assistance.");
-    }
-  };
-
-  recognition.onerror = function() {
-    statusText.textContent =
-      "Microphone unavailable. Check browser permission.";
-  };
-
-  recognition.start();
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ statusBox.textContent="SPEECH STOPPED";
 }
 
-function openChatGPT() {
-  window.open("https://chatgpt.com/", "_blank");
+function openChat(){
+ window.open("https://chatgpt.com/","_blank");
+}
+function openVoice(){
+ window.open("https://chatgpt.com/","_blank");
+}
+function showTime(){
+ say("The time is "+new Date().toLocaleTimeString());
+}
+function showDate(){
+ say("Today is "+new Date().toDateString());
+}
+function battery(){
+ if(navigator.getBattery){
+  navigator.getBattery().then(b=>{
+   say("Battery level is "+Math.round(b.level*100)+" percent.");
+  });
+ }else{
+  say("Battery information is unavailable in this browser.");
+ }
+}
+function showStatus(){
+ say("FRIDAY version 2. Systems interface online.");
 }
 
-function openVoice() {
-  window.open("https://chatgpt.com/", "_blank");
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 </script>
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.log("Offline setup failed:", error));
-  });
-}
-  </script>
 </body>
 </html>
